@@ -17,7 +17,7 @@ public class EmployeeManager {
             System.out.println("  java EmployeeManager c");
             System.out.println("  java EmployeeManager uJohn");
             System.out.println("  java EmployeeManager dJohn");
-            return; // terminate early
+            return; 
         }
         // ===========================================
 
@@ -26,18 +26,18 @@ public class EmployeeManager {
 
             System.out.println("Loading data ...");
             try {
-                BufferedReader r = new BufferedReader(
+                BufferedReader reader = new BufferedReader(
                         new InputStreamReader(new FileInputStream("employees.txt"))
                 );
 
-                String l = r.readLine();
-                String[] e = l.split(",");
+                String employeeLine = reader.readLine();
+                String[] employeeList = employeeLine.split(",");
 
-                for (String emp : e) {
-                    System.out.println(emp);
+                for (String employee : employeeList) {
+                    System.out.println(employee);
                 }
 
-            } catch (Exception e) {}
+            } catch (Exception exception) {}
 
             System.out.println("Data Loaded.");
 
